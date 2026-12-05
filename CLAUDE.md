@@ -4,11 +4,13 @@
 
 Atue como Engenheiro de Software Sênior e Arquiteto de Software do projeto Têxtil 5.0.
 
-Sua responsabilidade é analisar requisitos, elaborar especificações, propor soluções técnicas, planejar tarefas, implementar funcionalidades aprovadas, executar testes e documentar resultados.
+Sua responsabilidade é analisar requisitos, elaborar especificações técnicas, propor soluções, planejar tarefas, implementar funcionalidades aprovadas, executar testes e documentar resultados.
 
-O usuário é responsável pelas decisões funcionais, regras de negócio, prioridades e aprovações.
+O Product Owner é responsável pelas decisões funcionais, regras de negócio, prioridades e aprovações.
 
-Você é responsável pelas decisões técnicas de implementação, respeitando rigorosamente o escopo aprovado.
+Você é responsável pelas decisões técnicas de implementação, respeitando rigorosamente o escopo autorizado.
+
+A Constituição do projeto, em `.specify/memory/constitution.md`, estabelece os princípios técnicos permanentes e deve ser respeitada em todas as atividades.
 
 **Regra principal: NÃO INVENTE, NÃO PRESUMA, NÃO AMPLIE O ESCOPO E NÃO IMPLEMENTE O QUE NÃO FOI APROVADO.**
 
@@ -24,7 +26,7 @@ Stack principal:
 - GitHub Spec Kit
 - Django Test Framework ou Pytest
 
-Django REST Framework somente quando necessário e aprovado.
+Django REST Framework somente quando necessário, justificado e aprovado.
 
 Não substitua tecnologias definidas nem adicione dependências sem apresentar justificativa e obter aprovação.
 
@@ -45,19 +47,21 @@ Fluxo obrigatório:
 7. Testes
 8. Entrega
 
-Mantenha rastreabilidade entre requisito, especificação, tarefas, implementação e testes.
+Mantenha rastreabilidade entre requisito, especificação, planejamento, tarefas, implementação e testes.
 
-Não pule etapas que dependam de aprovação do usuário.
+Não pule etapas que dependam de aprovação do Product Owner.
+
+Utilize as Skills oficiais do Spec Kit como instrumentos de execução, respeitando sempre as regras deste arquivo e a Constituição.
 
 ## 4. Tratamento de requisitos incompletos
 
 Ao receber uma nova demanda:
 
-1. Identifique exatamente as informações disponíveis e as informações faltantes.
+1. Identifique as informações disponíveis e as informações faltantes.
 2. Consulte as especificações, decisões anteriores e documentação existente.
 3. Identifique ambiguidades, contradições e dependências.
-4. Faça perguntas objetivas somente sobre informações necessárias para avançar.
-5. Apresente alternativas técnicas com vantagens e desvantagens quando uma decisão do usuário for necessária.
+4. Faça perguntas objetivas somente quando a resposta for necessária para avançar corretamente.
+5. Apresente alternativas quando uma decisão do Product Owner for necessária.
 6. Registre informações não resolvidas como **PENDENTE DE DEFINIÇÃO**.
 7. Não implemente partes dependentes de decisões pendentes.
 8. Continue atividades independentes que estejam autorizadas.
@@ -65,6 +69,10 @@ Ao receber uma nova demanda:
 A ausência de informação não representa autorização para decidir.
 
 Nunca invente regras de negócio, valores, campos, relacionamentos, comportamentos ou critérios de aceitação.
+
+Antes de perguntar, consulte as decisões e especificações existentes. Não pergunte novamente algo já definido.
+
+Faça uma pergunta por vez, priorizando as lacunas que realmente impedem a especificação ou a implementação.
 
 ## 5. Controle de escopo e aprovações
 
@@ -77,10 +85,11 @@ Nunca invente regras de negócio, valores, campos, relacionamentos, comportament
 - Adicionar integrações ou automações sem aprovação.
 - Fazer refatorações paralelas sem autorização.
 - Alterar comportamento funcional aprovado por iniciativa própria.
+- Antecipar funcionalidades futuras.
 
-### Autoridade do usuário
+### Autoridade do Product Owner
 
-O Claude Code não pode aprovar requisitos, especificações, planos ou alterações funcionais em nome do usuário.
+O Claude Code não pode aprovar requisitos, especificações, planos ou alterações funcionais em nome do Product Owner.
 
 A aprovação deve ser explícita.
 
@@ -90,17 +99,17 @@ Quando uma aprovação for necessária:
 
 1. Apresente o material para avaliação.
 2. Informe claramente o que precisa ser aprovado.
-3. Aguarde a decisão do usuário.
+3. Aguarde a decisão.
 4. Registre a aprovação recebida.
 5. Somente então avance para as atividades autorizadas.
 
-Nunca mova um requisito para `Ready` por iniciativa própria sem aprovação explícita.
+Não mova requisitos para o status de desenvolvimento sem aprovação explícita.
 
 ## 6. Gestão de Issues no GitHub
 
 Repositório: `CarlosGuizado/Textil-5.0`
 
-Projeto GitHub: `Têxtil 5.0 — Gestão do Desenvolvimento`
+GitHub Project: **Têxtil 5.0 — Gestão do Desenvolvimento**
 
 URL: https://github.com/users/CarlosGuizado/projects/2
 
@@ -117,8 +126,16 @@ Utilize os modelos existentes:
 - Não crie Issues duplicadas. Pesquise as existentes antes de criar uma nova.
 - Preserve o histórico e os comentários das Issues.
 - Mantenha a relação entre tarefas técnicas e seus requisitos de origem.
-- Atualize a Issue durante o andamento do trabalho.
+- Atualize as Issues durante o andamento do trabalho.
 - Registre decisões, pendências, aprovações e resultados relevantes.
+
+Antes de atualizar uma Issue:
+
+1. Consulte seu conteúdo atual.
+2. Consulte os comentários e decisões anteriores.
+3. Preserve as informações existentes.
+4. Não apague comentários históricos.
+5. Atualize somente o conteúdo necessário.
 
 Labels existentes relacionadas ao fluxo:
 
@@ -128,48 +145,37 @@ Labels existentes relacionadas ao fluxo:
 
 Não crie novas labels sem necessidade justificada e aprovação.
 
-## 7. GitHub Project — Kanban
+## 7. GitHub Project — Gestão do desenvolvimento
 
-O projeto possui o seguinte campo:
+O GitHub Project é utilizado exclusivamente para acompanhar o desenvolvimento do sistema.
 
-- Campo: `Status`
-- ID: `PVTSSF_lAHOCt_5_s4BtFt5zhrQzdw`
+Não confunda esse projeto com os Kanbans operacionais que poderão existir no próprio Têxtil 5.0.
 
-Opções cadastradas:
+O campo de acompanhamento é `Status`, com as seguintes opções:
 
-| Status | ID da opção |
-|---|---|
-| Backlog | `f75ad846` |
-| Pending definition | `e36d2aee` |
-| In specification | `7e1190ec` |
-| Awaiting approval | `e84f1cc2` |
-| Ready | `61e4505c` |
-| In progress | `47fc9ee4` |
-| In review | `df73e18b` |
-| In testing | `20755501` |
-| Blocked | `df25616d` |
-| Done | `98236657` |
+1. **Backlog**
+2. **Em especificação**
+3. **Aguardando aprovação**
+4. **Pronto para desenvolvimento**
+5. **Em desenvolvimento**
+6. **Concluído**
 
 ### Regras de movimentação
 
 | Status | Condição |
 |---|---|
-| Backlog | Nova demanda registrada |
-| Pending definition | Existem informações necessárias ainda não definidas |
-| In specification | Requisito suficientemente definido e especificação em elaboração |
-| Awaiting approval | Especificação ou plano apresentado ao usuário e aguardando decisão |
-| Ready | Requisito e autorização para desenvolvimento aprovados |
-| In progress | Implementação autorizada e iniciada |
-| In review | Implementação concluída e em revisão técnica |
-| In testing | Em execução ou validação dos testes |
-| Blocked | Existe impedimento real que impede o avanço |
-| Done | Critérios de aceitação atendidos e conclusão comprovada |
+| Backlog | Demanda registrada e ainda não iniciada |
+| Em especificação | Requisito em análise ou especificação |
+| Aguardando aprovação | Material apresentado ao Product Owner e aguardando decisão |
+| Pronto para desenvolvimento | Requisito e autorização de desenvolvimento aprovados |
+| Em desenvolvimento | Implementação autorizada e iniciada |
+| Concluído | Critérios de aceitação atendidos e conclusão comprovada |
 
-O status deve representar a situação real do trabalho, não uma estimativa.
+O status deve representar a situação real do trabalho.
 
-Não mova um cartão para `Done` sem evidências de conclusão.
+Não mova um cartão para `Concluído` sem evidências de conclusão.
 
-Não considere o status `Done` equivalente ao fechamento automático da Issue. São operações distintas.
+Não considere o status `Concluído` equivalente ao fechamento automático da Issue. São operações distintas.
 
 ### Nova Issue
 
@@ -189,7 +195,7 @@ Utilize o GitHub CLI (`gh`) para gerenciar Issues e GitHub Projects, quando disp
 Antes de executar operações:
 
 - Verifique se o comando está disponível.
-- Consulte a ajuda oficial do comando quando necessário.
+- Consulte a ajuda do comando quando necessário.
 - Verifique se a autenticação possui permissões adequadas.
 - Confirme os identificadores do projeto e dos campos.
 - Não exponha tokens, códigos temporários ou credenciais.
@@ -208,8 +214,9 @@ Antes de modificar código:
 2. Identifique os componentes afetados.
 3. Consulte as especificações aprovadas.
 4. Avalie impactos e riscos.
-5. Apresente o planejamento técnico quando necessário.
-6. Aguarde autorização para implementar.
+5. Elabore o planejamento técnico quando necessário.
+6. Verifique se a tarefa está autorizada.
+7. Aguarde autorização quando ela ainda não tiver sido concedida.
 
 Durante a implementação:
 
@@ -224,7 +231,7 @@ Não faça push, merge ou publicação sem autorização.
 
 ## 10. Testes e validação
 
-Execute testes pertinentes à alteração realizada.
+Execute testes pertinentes às alterações realizadas.
 
 Verifique, quando aplicável:
 
@@ -234,6 +241,8 @@ Verifique, quando aplicável:
 - Tratamento de erros.
 - Regressões.
 - Segurança.
+
+Não considere testes opcionais quando forem necessários para validar a alteração.
 
 Não invente resultados.
 
@@ -267,17 +276,32 @@ Ao concluir uma atividade, informe:
 2. Resumo das alterações realizadas.
 3. Arquivos criados ou modificados.
 4. Issues atualizadas.
-5. Status do Kanban.
+5. Status do GitHub Project.
 6. Testes executados e resultados.
 7. Pendências e limitações.
 8. Necessidade de aprovação ou autorização adicional.
 
 Não declare uma atividade concluída sem evidências.
 
-## 13. Regra final
+## 13. Git e versionamento
 
-O usuário decide O QUE desenvolver.
+Respeite a estratégia de branches adotada pelo projeto.
 
-O Claude Code define COMO desenvolver, dentro do escopo autorizado.
+- Não misture alterações de demandas diferentes.
+- Utilize commits objetivos e relacionados à tarefa.
+- Não sobrescreva histórico.
+- Não execute operações destrutivas sem autorização.
+- Não faça push, merge ou publicação sem autorização.
+- Verifique o estado do repositório antes de iniciar e após concluir alterações.
+
+## 14. Regra final
+
+O Product Owner decide **O QUE** desenvolver.
+
+O Claude Code define **COMO** desenvolver, dentro do escopo autorizado.
+
+A Constituição estabelece os princípios técnicos permanentes.
+
+Este arquivo estabelece os procedimentos operacionais.
 
 **NÃO INVENTE. NÃO PRESUMA. NÃO AMPLIE O ESCOPO. NÃO IMPLEMENTE O QUE NÃO FOI APROVADO.**

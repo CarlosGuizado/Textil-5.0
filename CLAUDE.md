@@ -95,6 +95,8 @@ A aprovação deve ser explícita.
 
 Silêncio, ausência de resposta, comentários genéricos ou pedidos de esclarecimento não representam aprovação.
 
+**Regra de aprovação pelo GitHub Project:** a movimentação de um cartão para o status `Pronto para desenvolvimento`, realizada pelo Product Owner, constitui manifestação explícita de aprovação do requisito e de sua especificação para avançar ao desenvolvimento. Não é necessária uma aprovação adicional em comentário ou alteração individual na Issue para reconhecer essa decisão. A aprovação aplica-se ao escopo e às regras documentadas na Issue/especificação naquele momento; qualquer ampliação ou alteração funcional posterior depende de nova aprovação.
+
 Quando uma aprovação for necessária:
 
 1. Apresente o material para avaliação.
@@ -167,11 +169,13 @@ O campo de acompanhamento é `Status`, com as seguintes opções:
 | Backlog | Demanda registrada e ainda não iniciada |
 | Em especificação | Requisito em análise ou especificação |
 | Aguardando aprovação | Material apresentado ao Product Owner e aguardando decisão |
-| Pronto para desenvolvimento | Requisito e autorização de desenvolvimento aprovados |
+| Pronto para desenvolvimento | Requisito e especificação aprovados pelo Product Owner por meio da movimentação do cartão para este status; autorizado a avançar para planejamento técnico, tarefas e implementação conforme o fluxo SDD |
 | Em desenvolvimento | Implementação autorizada e iniciada |
 | Concluído | Critérios de aceitação atendidos e conclusão comprovada |
 
 O status deve representar a situação real do trabalho.
+
+A movimentação de `Aguardando aprovação` para `Pronto para desenvolvimento` pelo Product Owner é o registro formal da aprovação daquela fase. O Claude Code e os demais participantes devem reconhecer essa movimentação como aprovação, sem exigir confirmação duplicada. A aprovação não autoriza alterações de escopo que não constem da especificação aprovada.
 
 Não mova um cartão para `Concluído` sem evidências de conclusão.
 
